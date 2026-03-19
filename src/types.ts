@@ -56,5 +56,10 @@ export interface UserProfile {
   uid: string;
   email: string;
   displayName: string;
-  subscriptionTier: 'essential' | 'family' | 'legacy';
+  subscriptionTier: 'free' | 'premium' | 'platinum';
+  subscriptionExpiry?: string;
+  lastActiveAt?: string;
+  conditionalReleaseEnabled?: boolean;
+  wellnessCheckThreshold?: number; // in days
+  lastWellnessCheckSentAt?: string;
 }

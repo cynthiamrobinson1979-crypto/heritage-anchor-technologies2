@@ -1,0 +1,16 @@
+{
+    "name": "Heritage Anchor Technologies",
+    "short_name": "Heritage Anchor",
+    "description": "Securely preserve and share your legacy wishes.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#1a2744",
+    "theme_color": "#1a2744",
+    "icons": [
+        {
+            "src": "https://lucide.dev/icons/anchor.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        }
+    ]
+}

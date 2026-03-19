@@ -9,7 +9,10 @@ import {
   Settings, 
   LogOut, 
   Menu,
-  X
+  X,
+  Anchor,
+  ShieldCheck,
+  Clock
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -21,10 +24,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
-    { icon: FileText, label: 'Sections', path: '/sections' },
-    { icon: Heart, label: 'My Wishes', path: '/wishes', className: 'text-emerald-600' },
+    { icon: FileText, label: 'Legacy Vault', path: '/sections' },
+    { icon: Heart, label: 'My Wishes', path: '/wishes', className: 'text-amber-600' },
+    { icon: Clock, label: 'Conditional Release', path: '/conditional-release' },
     { icon: Users, label: 'Trusted Contacts', path: '/contacts' },
-    { icon: Settings, label: 'Settings', path: '/settings' },
+    { icon: ShieldCheck, label: 'Settings', path: '/settings' },
   ];
 
   return (
@@ -49,9 +53,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         }`}
       >
         <div className="h-full flex flex-col">
-          <div className="p-6 border-b border-slate-100">
-            <h1 className="text-xl font-bold text-slate-900">Emergency Binder</h1>
-            <p className="text-xs text-slate-500 mt-1">Family Protection Platform</p>
+          <div className="p-6 border-b border-slate-100 bg-gradient-to-br from-[#1a2744] to-[#2d4a7a]">
+            <div className="flex items-center gap-2 mb-1">
+              <Anchor className="w-5 h-5 text-amber-400" />
+              <h1 className="text-sm font-bold text-white font-['Playfair_Display'] leading-tight">Heritage Anchor</h1>
+            </div>
+            <p className="text-xs text-amber-300 font-medium tracking-wide">THE LEGACY VAULT</p>
+            <p className="text-[10px] text-blue-300 mt-1">Preserving What Matters Most</p>
           </div>
 
           <nav className="flex-1 p-4 space-y-1">
@@ -107,9 +115,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Mobile Header */}
-        <header className="lg:hidden bg-white border-b border-slate-200 p-4 flex items-center justify-between">
-          <h1 className="font-bold text-slate-900">Emergency Binder</h1>
-          <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(true)}>
+        <header className="lg:hidden bg-[#1a2744] border-b border-blue-900 p-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Anchor className="w-5 h-5 text-amber-400" />
+            <div>
+              <h1 className="font-bold text-white text-sm leading-tight">Heritage Anchor</h1>
+              <p className="text-[10px] text-amber-300 tracking-widest">THE LEGACY VAULT</p>
+            </div>
+          </div>
+          <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(true)} className="text-white hover:bg-white/10">
             <Menu className="w-6 h-6" />
           </Button>
         </header>

@@ -5,58 +5,58 @@ import { useAuth } from './useAuth';
 import { SectionData, SectionType } from '@/types';
 
 const DEFAULT_SECTIONS: SectionData[] = [
-  { 
-    id: 'medical', 
-    type: 'medical', 
-    title: 'Medical', 
-    lastUpdated: '', 
-    completionStatus: 0, 
+  {
+    id: 'medical',
+    type: 'medical',
+    title: 'Medical',
+    lastUpdated: '',
+    completionStatus: 0,
     data: {
       primaryCare: { name: '', phone: '', address: '' },
       allergies: [],
       medications: [],
       insurance: { provider: '', policyNumber: '', groupNumber: '' }
-    } 
+    }
   },
-  { 
-    id: 'financial', 
-    type: 'financial', 
-    title: 'Financial', 
-    lastUpdated: '', 
-    completionStatus: 0, 
+  {
+    id: 'financial',
+    type: 'financial',
+    title: 'Financial',
+    lastUpdated: '',
+    completionStatus: 0,
     data: {
       banks: [{ name: '', accountType: 'checking', last4: '' }],
       insurancePolicies: []
-    } 
+    }
   },
-  { 
-    id: 'household', 
-    type: 'household', 
-    title: 'Household', 
-    lastUpdated: '', 
-    completionStatus: 0, 
+  {
+    id: 'household',
+    type: 'household',
+    title: 'Household',
+    lastUpdated: '',
+    completionStatus: 0,
     data: {
       address: '',
       wifi: { ssid: '', password: '' },
       utilities: []
-    } 
+    }
   },
   { id: 'kids', type: 'kids', title: 'Kids', lastUpdated: '', completionStatus: 0, data: {} },
   { id: 'pets', type: 'pets', title: 'Pets', lastUpdated: '', completionStatus: 0, data: {} },
   { id: 'legal', type: 'legal', title: 'Legal', lastUpdated: '', completionStatus: 0, data: {} },
   { id: 'digital', type: 'digital', title: 'Digital Accounts', lastUpdated: '', completionStatus: 0, data: {} },
-  { 
-    id: 'wishes', 
-    type: 'wishes', 
-    title: 'My Wishes', 
-    lastUpdated: '', 
-    completionStatus: 0, 
+  {
+    id: 'wishes',
+    type: 'wishes',
+    title: 'My Wishes',
+    lastUpdated: '',
+    completionStatus: 0,
     data: {
       burialPreference: 'burial',
       funeralHome: { name: '', phone: '', address: '' },
       servicePreferences: { religious: false, songs: [], readings: [] },
       personalLetter: ''
-    } 
+    }
   },
 ];
 
@@ -84,14 +84,19 @@ export function useStore() {
           querySnapshot.forEach((doc) => {
             loadedSections.push(doc.data() as SectionData);
           });
-          
+
           if (loadedSections.length > 0) {
             // Merge with default to ensure all sections exist
-            const merged = DEFAULT_SECTIONS.map(def => 
+            const merged = DEFAULT_SECTIONS.map(def =>
               loadedSections.find(s => s.id === def.id) || def
             );
             setSections(merged);
           }
+
+          // Update activity
+          await updateDoc(doc(db, 'users', user.uid), {
+            lastActiveAt: new Date().toISOString()
+          });
         } catch (e) {
           console.error("Error loading data", e);
         }
@@ -105,20 +110,25 @@ export function useStore() {
   const updateSection = async (sectionId: string, data: any) => {
     if (!user) return;
 
-    const updatedSections = sections.map(s => 
+    const updatedSections = sections.map(s =>
       s.id === sectionId ? { ...s, data, lastUpdated: new Date().toISOString(), completionStatus: calculateCompletion(data) } : s
     );
-    
+
     setSections(updatedSections);
 
     if (isDemoMode) {
       localStorage.setItem(`binder_${user.uid}`, JSON.stringify(updatedSections));
     } else if (db) {
       const sectionRef = doc(db, 'users', user.uid, 'sections', sectionId);
-      await setDoc(sectionRef, { 
+      await setDoc(sectionRef, {
         ...updatedSections.find(s => s.id === sectionId),
-        uid: user.uid 
+        uid: user.uid
       }, { merge: true });
+
+      // Update activity
+      await updateDoc(doc(db, 'users', user.uid), {
+        lastActiveAt: new Date().toISOString()
+      });
     }
   };
 
